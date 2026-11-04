@@ -1,0 +1,24 @@
+# Ignore everything
+*
+
+# Un-ignore directories (must come before files)
+!git/
+!gh/
+!lazygit/
+!nvim/
+!zsh/
+!agents/
+
+# Un-ignore specific files
+!.gitignore
+!install.sh
+!README.md
+!starship.toml
+
+# Contents of directories
+!git/**
+!gh/config.yml
+!lazygit/**
+!nvim/**
+!zsh/**
+!agents/**

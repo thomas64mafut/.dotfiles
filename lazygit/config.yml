@@ -1,0 +1,19 @@
+gui:
+  nerdFontsVersion: "3"
+  filterMode: "fuzzy"
+  theme:
+    activeBorderColor: ["#8ba4b0", "bold"]
+    inactiveBorderColor: ["#737c73"]
+    optionsTextColor: ["#8992a7"]
+    selectedLineBgColor: ["#2d4f67"]
+    cherryPickedCommitFgColor: ["#8ea4a2"]
+    cherryPickedCommitBgColor: ["#2d4f67"]
+    unstagedChangesColor: ["#c4746e"]
+    defaultFgColor: ["#c5c9c5"]
+git:
+  diffRenderers:
+    - colorArg: always
+      command: delta --paging=never --line-numbers
+keybinding:
+  universal:
+    quit: q
