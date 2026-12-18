@@ -95,6 +95,7 @@ install_fzf_git
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 stow -d "$script_dir" -t "$HOME" git zsh bash
+touch "$HOME/.hushlogin"
 
 # Register Homebrew Bash as a login shell.
 if ! grep -Fxq "$bash_path" /etc/shells; then
