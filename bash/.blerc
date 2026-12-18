@@ -3,7 +3,10 @@ bleopt exec_errexit_mark=''
 bleopt prompt_eol_mark=''
 ble-import integration/fzf-menu
 
-ble-bind -m auto_complete -f C-f auto_complete/accept
+function blerc/complete-load-hook {
+  ble-bind -m auto_complete -f C-f auto_complete/insert
+}
+blehook/eval-after-load complete blerc/complete-load-hook
 
 function ble/widget/prepend_sudo {
   if [[ $_ble_edit_str == 'sudo '* ]]; then
