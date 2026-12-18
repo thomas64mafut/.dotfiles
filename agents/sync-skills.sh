@@ -38,24 +38,25 @@ while IFS= read -r link; do
 done < <(find "$claude_skills" "$codex_skills" -maxdepth 1 -type l ! -exec test -e {} \; -print 2>/dev/null)
 
 # 4. Claude plugins in Codex (only when enabledPlugins changed or last run had drift)
-codex_version="$(codex --version 2>/dev/null)"
-if [ -z "$codex_version" ]; then
+if ! command -v codex >/dev/null 2>&1; then
   drift+=("codex not in PATH -> install codex CLI")
 else
   enabled="$(jq -r '.enabledPlugins // {} | to_entries[] | select(.value) | .key' "$HOME/.claude/settings.json" 2>/dev/null)"
-  plugins_hash="$(printf '%s' "$enabled" | shasum | cut -c1-12)"
+  if command -v shasum >/dev/null 2>&1; then
+    plugins_hash="$(printf '%s' "$enabled" | shasum | cut -c1-12)"
+  else
+    plugins_hash="$(printf '%s' "$enabled" | sha1sum | cut -c1-12)"
+  fi
   last_hash="$(sed -n 's/^plugins=//p' "$state" 2>/dev/null)"
-  last_version="$(sed -n 's/^codex=//p' "$state" 2>/dev/null)"
-  [ -n "$last_version" ] && [ "$last_version" != "$codex_version" ] &&
-    drift+=("codex changed $last_version -> $codex_version: check codex-delegate flags still work (codex exec --help)")
 
   plugin_drift=0
   if [ "$mode" = "--check" ] || [ "$plugins_hash" != "$last_hash" ]; then
     plugins="ok"
     list="$(codex plugin list 2>/dev/null)"
-    for p in $enabled; do
+    while IFS= read -r p; do
+      [ -n "$p" ] || continue
       name="${p%@*}" mkt="${p#*@}"
-      grep -q "^$p .*installed, enabled" <<<"$list" && continue
+      awk -v n="$name" 'index($1, n "@") == 1 && /installed, enabled/ { found=1 } END { exit !found }' <<<"$list" && continue # any marketplace
       [ -e "$codex_skills/$name" ] && continue # covered as plain skill (e.g. caveman)
       if fix; then
         path="$HOME/.claude/plugins/marketplaces/$mkt"
@@ -65,14 +66,14 @@ else
       fi
       plugin_drift=1
       drift+=("plugin '$p' enabled in Claude but not in Codex -> codex plugin marketplace add ~/.claude/plugins/marketplaces/$mkt && codex plugin add $p")
-    done
+    done <<<"$enabled"
     [ "$plugin_drift" = 1 ] && plugins="drift"
   fi
   # ponytail: store hash only when clean, so plugin drift gets re-checked every run
   if fix; then
     mkdir -p "$(dirname "$state")"
     [ "$plugin_drift" = 1 ] && plugins_hash="$last_hash"
-    printf 'codex=%s\nplugins=%s\n' "$codex_version" "$plugins_hash" >"$state"
+    printf 'plugins=%s\n' "$plugins_hash" >"$state"
   fi
 fi
 
