@@ -1,0 +1,6 @@
+--smart-case
+--colors=path:fg:139,164,176
+--colors=line:fg:196,178,138
+--colors=column:fg:115,124,115
+--colors=match:fg:196,116,110
+--colors=match:style:bold

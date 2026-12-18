@@ -130,6 +130,21 @@ git config --global user.name "$name"
 git config --global user.email "$email"
 
 git config --global init.defaultBranch main
+git config --global include.path ~/.config/git/delta-kanagawa-dragon.gitconfig
+
+# Rebuild bat theme cache (used by bat and git-delta) and link theme for Codex.
+BAT_CONFIG_DIR="$HOME/.config/bat" bat cache --build >/dev/null
+mkdir -p ~/.codex/themes
+ln -sfn ~/.config/bat/themes/Kanagawa-Dragon.tmTheme ~/.codex/themes/kanagawa-dragon.tmTheme
+
+# Apply Kanagawa Dragon styles to carapace completions.
+carapace --style 'carapace.Value=#8ba4b0'
+carapace --style 'carapace.Description=#737c73'
+carapace --style 'carapace.Usage=#c4b28a'
+carapace --style 'carapace.FlagArg=#8ea4a2'
+carapace --style 'carapace.FlagMultiArg=#a292a3'
+carapace --style 'carapace.FlagNoArg=#8992a7'
+carapace --style 'carapace.FlagOptArg=#b6927b'
 
 # agents: Claude -> Codex skill sync
 mkdir -p ~/.claude/skills ~/.agents/skills

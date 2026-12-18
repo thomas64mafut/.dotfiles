@@ -33,7 +33,11 @@ if [[ -z ${HOMEBREW_PREFIX-} || ":$PATH:" != *":$HOMEBREW_PREFIX/bin:"* ]]; then
   unset brew_bin
 fi
 
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export EDITOR=nvim VISUAL=nvim
+[[ -d "$XDG_CONFIG_HOME/eza" ]] && export EZA_CONFIG_DIR="$XDG_CONFIG_HOME/eza"
+[[ -r "$XDG_CONFIG_HOME/ripgrep/config" ]] && export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/config"
+[[ -r "$XDG_CONFIG_HOME/glow/kanagawa-dragon.json" ]] && export GLAMOUR_STYLE="$XDG_CONFIG_HOME/glow/kanagawa-dragon.json"
 export PNPM_HOME="$HOME/.local/share/pnpm"
 for path_entry in "$PNPM_HOME" "$HOME/.volta/bin" "$HOME/.antigravity-ide/antigravity-ide/bin" "$HOME/.local/bin"; do
   case ":$PATH:" in
@@ -170,7 +174,7 @@ fi
 export FZF_DEFAULT_OPTS="--height=40% --layout=reverse --border --margin=1 --padding=1 \
   --color=bg:-1,bg+:#282727,fg:#c5c9c5,fg+:#c5c9c5,hl:#8ba4b0,hl+:#8ba4b0 \
   --color=info:#c4b28a,prompt:#8992a7,pointer:#c4746e,marker:#87a987,spinner:#a292a3,header:#737c73,border:#737c73"
-export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always --theme=ansi -- {}'"
+export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always -- {}'"
 export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always -- {}'"
 if hash pbcopy 2>/dev/null; then
   export FZF_CTRL_R_OPTS="--bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'"

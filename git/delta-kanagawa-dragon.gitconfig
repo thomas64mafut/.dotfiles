@@ -1,0 +1,37 @@
+# Kanagawa Dragon configuration for git-delta
+[core]
+  pager = delta
+
+[interactive]
+  diffFilter = delta --color-only
+
+[delta]
+  dark = true
+  navigate = true
+  line-numbers = true
+  syntax-theme = Kanagawa-Dragon
+  plus-style = syntax "#2b3328"
+  plus-emph-style = syntax "#3c4b37"
+  minus-style = syntax "#43242b"
+  minus-emph-style = syntax "#5f303a"
+  zero-style = syntax
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#625e5a" box ul
+  hunk-header-file-style = "#8ba4b0" bold
+  hunk-header-line-number-style = "#c4b28a"
+  file-style = "#8ba4b0" bold
+  file-decoration-style = "#625e5a" ul
+  file-added-label = [+]
+  file-copied-label = [==]
+  file-modified-label = [*]
+  file-removed-label = [-]
+  file-renamed-label = [->]
+  line-numbers-left-style = "#737c73"
+  line-numbers-right-style = "#737c73"
+  line-numbers-minus-style = "#c4746e"
+  line-numbers-plus-style = "#87a987"
+  line-numbers-zero-style = "#625e5a"
+  blame-palette = "#181616 #1d1c19 #282727 #393836"
+
+[merge]
+  conflictStyle = zdiff3

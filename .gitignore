@@ -5,9 +5,16 @@
 !git/
 !gh/
 !lazygit/
+!lazydocker/
 !nvim/
 !zsh/
 !bash/
+!atuin/
+!bat/
+!eza/
+!fastfetch/
+!glow/
+!ripgrep/
 !vivid/
 !agents/
 
@@ -21,11 +28,18 @@
 !git/**
 !gh/config.yml
 !lazygit/**
+!lazydocker/**
 !nvim/**
 !zsh/**
 !bash/.bash_profile
 !bash/.bashrc
 !bash/.blerc
 !bash/.inputrc
+!atuin/**
+!bat/**
+!eza/**
+!fastfetch/**
+!glow/kanagawa-dragon.json
+!ripgrep/**
 !vivid/**
 !agents/**

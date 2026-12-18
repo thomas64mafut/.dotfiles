@@ -1,0 +1,13 @@
+[theme]
+name = "kanagawa-dragon"
+
+[colors]
+AlertInfo = "#87a987"
+AlertWarn = "#c4b28a"
+AlertError = "#c4746e"
+Annotation = "#737c73"
+Base = "#c5c9c5"
+Guidance = "#8ba4b0"
+Important = "#c4746e"
+Title = "#8992a7"
+Muted = "#737c73"
