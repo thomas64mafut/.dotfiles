@@ -40,7 +40,8 @@ brew install \
   eza \
   gcc \
   fastfetch \
-  volta
+  volta \
+  jq
 
 # add zsh to shells
 zsh_path="$(command -v zsh)"
@@ -83,10 +84,8 @@ git config --global user.email "$email"
 
 git config --global init.defaultBranch main
 
-# agents: codex-delegate skill + Claude -> Codex skill sync
+# agents: Claude -> Codex skill sync
 mkdir -p ~/.claude/skills ~/.agents/skills
-ln -sfn ~/.config/agents/skills/codex-delegate ~/.claude/skills/codex-delegate
-ln -sfn ~/.config/agents/skills/codex-delegate ~/.agents/skills/codex-delegate
 grep -qF '@~/.config/agents/CLAUDE-rules.md' ~/.claude/CLAUDE.md 2>/dev/null ||
   printf '\n@~/.config/agents/CLAUDE-rules.md\n' >> ~/.claude/CLAUDE.md
 ~/.config/agents/sync-skills.sh || true
