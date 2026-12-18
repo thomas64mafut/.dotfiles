@@ -8,6 +8,7 @@
 !nvim/
 !zsh/
 !bash/
+!vivid/
 !agents/
 
 # Un-ignore specific files
@@ -26,4 +27,5 @@
 !bash/.bashrc
 !bash/.blerc
 !bash/.inputrc
+!vivid/**
 !agents/**

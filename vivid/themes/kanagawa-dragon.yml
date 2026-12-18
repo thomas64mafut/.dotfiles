@@ -1,0 +1,140 @@
+# Kanagawa Dragon theme for vivid (LS_COLORS)
+colors:
+  dragonBlack0: '0d0c0c'
+  dragonBlack3: '181616'
+  dragonBlack4: '282727'
+  dragonWhite: 'c5c9c5'
+  dragonGray: 'a6a69c'
+  dragonGray2: '9e9b93'
+  dragonAsh: '737c73'
+  dragonBlue: '658594'
+  dragonBlue2: '8ba4b0'
+  dragonAqua: '8ea4a2'
+  dragonGreen: '87a987'
+  dragonGreen2: '8a9a7b'
+  dragonYellow: 'c4b28a'
+  dragonOrange: 'b6927b'
+  dragonOrange2: 'b98d7b'
+  dragonRed: 'c4746e'
+  dragonViolet: '8992a7'
+  dragonPink: 'a292a3'
+  waveBlue2: '2d4f67'
+
+core:
+  normal_text: {}
+  regular_file: {}
+  reset_to_normal: {}
+
+  directory:
+    foreground: dragonBlue2
+    font-style: bold
+
+  symlink:
+    foreground: dragonAqua
+
+  multi_hard_link: {}
+
+  fifo:
+    foreground: dragonYellow
+    background: dragonBlack4
+
+  socket:
+    foreground: dragonPink
+    background: dragonBlack4
+
+  door:
+    foreground: dragonPink
+    background: dragonBlack4
+
+  block_device:
+    foreground: dragonYellow
+    font-style: bold
+
+  character_device:
+    foreground: dragonYellow
+    font-style: italic
+
+  broken_symlink:
+    foreground: dragonBlack0
+    background: dragonRed
+    font-style: bold
+
+  missing_symlink_target:
+    foreground: dragonBlack0
+    background: dragonRed
+    font-style: bold
+
+  setuid:
+    foreground: dragonBlack0
+    background: dragonRed
+
+  setgid:
+    foreground: dragonBlack0
+    background: dragonYellow
+
+  file_with_capability:
+    foreground: dragonBlack0
+    background: dragonOrange
+
+  sticky_other_writable:
+    foreground: dragonBlack0
+    background: dragonGreen
+
+  other_writable:
+    foreground: dragonBlue2
+    background: dragonBlack4
+
+  sticky:
+    foreground: dragonWhite
+    background: waveBlue2
+
+  executable_file:
+    foreground: dragonGreen
+    font-style: bold
+
+text:
+  special:
+    foreground: dragonYellow
+    font-style: bold
+
+  todo:
+    foreground: dragonYellow
+    font-style: bold
+
+  licenses:
+    foreground: dragonGray2
+
+  configuration:
+    foreground: dragonOrange
+
+  other:
+    foreground: dragonWhite
+
+markup:
+  foreground: dragonYellow
+
+programming:
+  source:
+    foreground: dragonGreen2
+
+  tooling:
+    foreground: dragonBlue
+
+    continuous-integration:
+      foreground: dragonAqua
+
+media:
+  foreground: dragonPink
+
+office:
+  foreground: dragonOrange2
+
+archives:
+  foreground: dragonRed
+
+executable:
+  foreground: dragonGreen
+  font-style: bold
+
+unimportant:
+  foreground: dragonAsh

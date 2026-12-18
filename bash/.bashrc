@@ -52,7 +52,29 @@ HISTFILE="$HOME/.bash_history"
 HISTSIZE=50000
 HISTFILESIZE=50000
 HISTCONTROL=ignoreboth:erasedups
-shopt -s histappend autocd cdspell dirspell interactive_comments checkwinsize histverify
+HISTIGNORE='ls:ll:lss:cd:cd -:pwd:exit:clear:gs:lg:ld'
+HISTTIMEFORMAT='%F %T '
+shopt -s histappend autocd cdspell dirspell interactive_comments checkwinsize histverify globstar extglob
+
+if hash bat 2>/dev/null; then
+  export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+fi
+
+if hash vivid 2>/dev/null; then
+  _vivid_ls_colors() {
+    local colors
+    colors="$("${BASH_CMDS[vivid]}" generate "$1")" || return 1
+    printf 'export LS_COLORS=%q\n' "$colors"
+  }
+  _vivid_theme_file="${XDG_CONFIG_HOME:-$HOME/.config}/vivid/themes/kanagawa-dragon.yml"
+  if [[ -r "$_vivid_theme_file" ]]; then
+    _bash_source_cached vivid-kanagawa-dragon "$_vivid_theme_file" _vivid_ls_colors kanagawa-dragon
+  else
+    _bash_source_cached vivid-ansi "${BASH_CMDS[vivid]}" _vivid_ls_colors ansi
+  fi
+  unset -f _vivid_ls_colors
+  unset _vivid_theme_file
+fi
 
 if [[ -n ${HOMEBREW_PREFIX-} ]]; then
   if [[ -r "$HOMEBREW_PREFIX/etc/profile.d/bash_completion.sh" ]]; then
@@ -62,6 +84,20 @@ if [[ -n ${HOMEBREW_PREFIX-} ]]; then
       [[ ! -f "$completion" || ! -r "$completion" ]] || source "$completion"
     done
     unset completion
+  fi
+fi
+
+if hash carapace 2>/dev/null; then
+  export CARAPACE_BRIDGES='zsh,fish,bash,insubshell'
+  _bash_source_cached carapace "${BASH_CMDS[carapace]}" "${BASH_CMDS[carapace]}" _carapace bash
+fi
+
+if [[ -n ${HOMEBREW_PREFIX-} ]]; then
+  if [[ -r "$HOMEBREW_PREFIX/etc/bash_completion.d/git-completion.bash" ]]; then
+    declare -F __git_complete >/dev/null || source "$HOMEBREW_PREFIX/etc/bash_completion.d/git-completion.bash"
+  fi
+  if declare -F __git_complete >/dev/null; then
+    __git_complete g __git_main
   fi
 
   if [[ -r "$HOMEBREW_PREFIX/etc/bash_completion.d/bun" ]]; then
@@ -114,13 +150,31 @@ gcob() {
   [[ -n "$branch" ]] && git checkout "$branch"
 }
 mkcd() { mkdir -p "$1" && cd "$1"; }
+rgf() {
+  local selection file line
+  selection="$(
+    rg --color=always --line-number --no-heading --smart-case "${*:-}" |
+      fzf --ansi --delimiter : \
+        --preview 'bat --style=numbers --color=always --highlight-line {2} -- {1}' \
+        --preview-window 'up,60%,border-bottom,+{2}+3/3,~3'
+  )" || return
+  IFS=: read -r file line _ <<<"$selection"
+  [[ -n "$file" ]] && "${EDITOR:-nvim}" "+${line:-1}" "$file"
+}
 
 export FZF_DEFAULT_COMMAND="rg --files --hidden --glob '!.git'"
+if hash fd 2>/dev/null; then
+  export FZF_CTRL_T_COMMAND="fd --type f --hidden --exclude .git"
+  export FZF_ALT_C_COMMAND="fd --type d --hidden --exclude .git"
+fi
 export FZF_DEFAULT_OPTS="--height=40% --layout=reverse --border --margin=1 --padding=1 \
   --color=bg:-1,bg+:#282727,fg:#c5c9c5,fg+:#c5c9c5,hl:#8ba4b0,hl+:#8ba4b0 \
   --color=info:#c4b28a,prompt:#8992a7,pointer:#c4746e,marker:#87a987,spinner:#a292a3,header:#737c73,border:#737c73"
 export FZF_CTRL_T_OPTS="--preview 'bat -n --color=always --theme=ansi -- {}'"
 export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --color=always -- {}'"
+if hash pbcopy 2>/dev/null; then
+  export FZF_CTRL_R_OPTS="--bind 'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'"
+fi
 # zoxide replaces its own fzf defaults when this variable is set.
 export _ZO_FZF_OPTS="$FZF_DEFAULT_OPTS --exact --no-sort --bind=ctrl-z:ignore,btab:up,tab:down \
   --cycle --keep-right --info=inline --tabstop=1 --exit-0 \
@@ -135,9 +189,18 @@ if [[ ${BLE_VERSION-} ]]; then
 else
   # Re-read the file because concurrent writers can advance history -n's offset.
   PROMPT_COMMAND="${PROMPT_COMMAND:+${PROMPT_COMMAND};}if history -a && [[ -r \"\$HISTFILE\" ]]; then history -c; history -r; fi"
+  bind '"\e\e": "\C-asudo \C-e"'
   if hash fzf 2>/dev/null; then
     _bash_source_cached fzf "${BASH_CMDS[fzf]}" "${BASH_CMDS[fzf]}" --bash
   fi
+fi
+
+if [[ -r "$HOME/.local/share/fzf-git/fzf-git.sh" ]]; then
+  source "$HOME/.local/share/fzf-git/fzf-git.sh"
+fi
+
+if hash atuin 2>/dev/null; then
+  _bash_source_cached atuin "${BASH_CMDS[atuin]}" "${BASH_CMDS[atuin]}" init bash --disable-up-arrow
 fi
 
 if hash zoxide 2>/dev/null; then

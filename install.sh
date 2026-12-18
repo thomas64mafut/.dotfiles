@@ -21,6 +21,13 @@ install_blesh() (
   "$1" "${ble_scripts[0]}" --install "$HOME/.local/share"
 )
 
+install_fzf_git() (
+  [[ ! -r "$HOME/.local/share/fzf-git/fzf-git.sh" ]] || exit 0
+  mkdir -p "$HOME/.local/share/fzf-git"
+  curl -fsSL -o "$HOME/.local/share/fzf-git/fzf-git.sh" \
+    'https://raw.githubusercontent.com/junegunn/fzf-git.sh/main/fzf-git.sh'
+)
+
 load_brew_shellenv() {
   if [ -x /opt/homebrew/bin/brew ]; then
     eval "$(/opt/homebrew/bin/brew shellenv bash)"
@@ -76,11 +83,15 @@ brew install \
   gcc \
   fastfetch \
   volta \
-  jq
+  jq \
+  atuin \
+  carapace \
+  vivid
 
 # Install a fixed release for the Bash 5.3 and fzf integration.
 bash_path="$(brew --prefix)/bin/bash"
 install_blesh "$bash_path"
+install_fzf_git
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 stow -d "$script_dir" -t "$HOME" git zsh bash
