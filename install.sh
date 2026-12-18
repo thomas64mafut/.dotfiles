@@ -2,6 +2,45 @@
 
 set -e
 
+install_blesh() (
+  [[ ! -r "$HOME/.local/share/blesh/ble.sh" ]] || exit 0
+
+  scratch_dir=$(mktemp -d)
+  trap 'rm -rf -- "$scratch_dir"' EXIT
+  curl -fsSL -o "$scratch_dir/ble.tar.xz" \
+    'https://github.com/akinomyoga/ble.sh/releases/download/nightly/ble-nightly-20261031+1529427.tar.xz'
+  tar -xJf "$scratch_dir/ble.tar.xz" -C "$scratch_dir"
+
+  shopt -s nullglob
+  ble_scripts=("$scratch_dir"/*/ble.sh)
+  [[ ! -f "$scratch_dir/ble.sh" ]] || ble_scripts+=("$scratch_dir/ble.sh")
+  if [[ ${#ble_scripts[@]} != 1 || ! -f ${ble_scripts[0]} ]]; then
+    printf '%s\n' 'Expected exactly one ble.sh installer in the release archive.' >&2
+    exit 1
+  fi
+  "$1" "${ble_scripts[0]}" --install "$HOME/.local/share"
+)
+
+load_brew_shellenv() {
+  if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv bash)"
+  elif [ -x /usr/local/bin/brew ]; then
+    eval "$(/usr/local/bin/brew shellenv bash)"
+  elif [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"
+  fi
+}
+
+if [[ ${1-} == --install-blesh ]]; then
+  load_brew_shellenv
+  if ! command -v brew >/dev/null 2>&1; then
+    printf '%s\n' 'Homebrew is required to locate Bash for --install-blesh.' >&2
+    exit 1
+  fi
+  install_blesh "$(brew --prefix)/bin/bash"
+  exit 0
+fi
+
 # install homebrew
 if ! command -v brew >/dev/null 2>&1; then
   /bin/bash -c "$(
@@ -10,16 +49,12 @@ if ! command -v brew >/dev/null 2>&1; then
 fi
 
 # source it
-if [ -x /opt/homebrew/bin/brew ]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
-elif [ -x /usr/local/bin/brew ]; then
-  eval "$(/usr/local/bin/brew shellenv)"
-elif [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
-  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-fi
+load_brew_shellenv
 
 # install packages
 brew install \
+  bash \
+  bash-completion@2 \
   zsh \
   starship \
   git \
@@ -42,18 +77,23 @@ brew install \
   fastfetch \
   volta
 
-# add zsh to shells
-zsh_path="$(command -v zsh)"
+# Install a fixed release for the Bash 5.3 and fzf integration.
+bash_path="$(brew --prefix)/bin/bash"
+install_blesh "$bash_path"
 
-if ! grep -Fxq "$zsh_path" /etc/shells; then
-  echo "$zsh_path" | sudo tee -a /etc/shells >/dev/null
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+stow -d "$script_dir" -t "$HOME" git zsh bash
+
+# Register Homebrew Bash as a login shell.
+if ! grep -Fxq "$bash_path" /etc/shells; then
+  printf '%s\n' "$bash_path" | sudo tee -a /etc/shells >/dev/null
 fi
 
-# use zsh as main shell
+# Use Bash as the login shell.
 if [ "$(uname -s)" = "Darwin" ]; then
-  chsh -s "$zsh_path"
+  chsh -s "$bash_path"
 else
-  sudo chsh -s "$zsh_path" "$USER"
+  sudo chsh -s "$bash_path" "$USER"
 fi
 
 # set timezone
@@ -62,10 +102,6 @@ if command -v timedatectl >/dev/null 2>&1; then
 elif command -v systemsetup >/dev/null 2>&1; then
   sudo systemsetup -settimezone America/Argentina/Tucuman
 fi
-
-# stow
-stow git
-stow zsh
 
 # login into github
 gh auth login --web

@@ -1,0 +1,26 @@
+bleopt history_share=1
+ble-import integration/fzf-menu
+
+# Kanagawa Dragon syntax and completion colors.
+ble-face -s auto_complete 'fg=#9e9b93,italic'
+ble-face -s region 'fg=#c8c093,bg=#2d4f67'
+ble-face -s menu_complete_selected 'fg=#c8c093,bg=#2d4f67'
+ble-face -s menu_filter_input 'fg=#c5c9c5,bg=#282727'
+
+ble-face -s syntax_command 'fg=#8ba4b0'
+ble-face -s syntax_quoted 'fg=#8a9a7b'
+ble-face -s syntax_quotation 'fg=#8a9a7b,bold'
+ble-face -s syntax_comment 'fg=#737c73'
+ble-face -s syntax_varname 'fg=#c4b28a'
+ble-face -s syntax_param_expansion 'fg=#8ea4a2'
+ble-face -s syntax_escape 'fg=#a292a3'
+ble-face -s syntax_glob 'fg=#c4746e,bold'
+ble-face -s syntax_error 'fg=#c4746e,underline'
+ble-face -s argument_error 'fg=#c4746e,underline'
+
+ble-face -s command_file 'fg=#8ba4b0'
+ble-face -s command_function 'fg=#8ba4b0'
+ble-face -s command_builtin 'fg=#8ea4a2'
+ble-face -s command_alias 'fg=#8ea4a2'
+ble-face -s command_keyword 'fg=#8992a7'
+ble-face -s filename_directory 'fg=#8ba4b0,underline'
