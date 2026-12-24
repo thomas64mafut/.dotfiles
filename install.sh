@@ -147,7 +147,7 @@ carapace --style 'carapace.FlagMultiArg=#a292a3'
 carapace --style 'carapace.FlagNoArg=#8992a7'
 carapace --style 'carapace.FlagOptArg=#b6927b'
 
-# agents: Claude -> Codex skill sync
+# agents: ~/.agents/skills is the source, linked into each agent
 mkdir -p ~/.claude/skills ~/.agents/skills
 grep -qF '@~/.config/agents/CLAUDE-rules.md' ~/.claude/CLAUDE.md 2>/dev/null ||
   printf '\n@~/.config/agents/CLAUDE-rules.md\n' >> ~/.claude/CLAUDE.md
