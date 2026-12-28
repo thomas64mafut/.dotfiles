@@ -39,7 +39,7 @@ export EDITOR=nvim VISUAL=nvim
 [[ -r "$XDG_CONFIG_HOME/ripgrep/config" ]] && export RIPGREP_CONFIG_PATH="$XDG_CONFIG_HOME/ripgrep/config"
 [[ -r "$XDG_CONFIG_HOME/glow/kanagawa-dragon.json" ]] && export GLAMOUR_STYLE="$XDG_CONFIG_HOME/glow/kanagawa-dragon.json"
 export PNPM_HOME="$HOME/.local/share/pnpm"
-for path_entry in "$PNPM_HOME" "$HOME/.volta/bin" "$HOME/.antigravity-ide/antigravity-ide/bin" "$HOME/.local/bin"; do
+for path_entry in "$PNPM_HOME" "$HOME/.volta/bin" "$HOME/.antigravity-ide/antigravity-ide/bin" "$HOME/.t3/bin" "$HOME/.local/bin"; do
   case ":$PATH:" in
     *":$path_entry:"*) ;;
     *) export PATH="$path_entry:$PATH" ;;
@@ -89,6 +89,8 @@ if [[ -n ${HOMEBREW_PREFIX-} ]]; then
     done
     unset completion
   fi
+elif [[ -r /usr/share/bash-completion/bash_completion ]]; then
+  source /usr/share/bash-completion/bash_completion
 fi
 
 if hash carapace 2>/dev/null; then
@@ -96,14 +98,16 @@ if hash carapace 2>/dev/null; then
   _bash_source_cached carapace "${BASH_CMDS[carapace]}" "${BASH_CMDS[carapace]}" _carapace bash
 fi
 
-if [[ -n ${HOMEBREW_PREFIX-} ]]; then
-  if [[ -r "$HOMEBREW_PREFIX/etc/bash_completion.d/git-completion.bash" ]]; then
-    declare -F __git_complete >/dev/null || source "$HOMEBREW_PREFIX/etc/bash_completion.d/git-completion.bash"
-  fi
-  if declare -F __git_complete >/dev/null; then
-    __git_complete g __git_main
-  fi
+if [[ -n ${HOMEBREW_PREFIX-} && -r "$HOMEBREW_PREFIX/etc/bash_completion.d/git-completion.bash" ]]; then
+  declare -F __git_complete >/dev/null || source "$HOMEBREW_PREFIX/etc/bash_completion.d/git-completion.bash"
+elif [[ -r /usr/share/git/completion/git-completion.bash ]]; then
+  declare -F __git_complete >/dev/null || source /usr/share/git/completion/git-completion.bash
+fi
+if declare -F __git_complete >/dev/null; then
+  __git_complete g __git_main
+fi
 
+if [[ -n ${HOMEBREW_PREFIX-} ]]; then
   if [[ -r "$HOMEBREW_PREFIX/etc/bash_completion.d/bun" ]]; then
     declare -F _bun_completions >/dev/null || source "$HOMEBREW_PREFIX/etc/bash_completion.d/bun"
     if declare -F _bun_completions >/dev/null; then

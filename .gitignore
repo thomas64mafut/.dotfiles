@@ -7,7 +7,6 @@
 !lazygit/
 !lazydocker/
 !nvim/
-!zsh/
 !bash/
 !atuin/
 !bat/
@@ -17,10 +16,12 @@
 !ripgrep/
 !vivid/
 !agents/
+!tests/
 
 # Un-ignore specific files
 !.gitignore
 !install.sh
+!sync.sh
 !README.md
 !starship.toml
 
@@ -30,7 +31,6 @@
 !lazygit/**
 !lazydocker/**
 !nvim/**
-!zsh/**
 !bash/.bash_profile
 !bash/.bashrc
 !bash/.blerc
@@ -43,3 +43,4 @@
 !ripgrep/**
 !vivid/**
 !agents/**
+!tests/**
